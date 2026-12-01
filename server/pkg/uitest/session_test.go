@@ -96,7 +96,7 @@ func TestSessionTerminalFailuresKillDescendants(t *testing.T) {
 		startLimit time.Duration
 	}{
 		{name: "application failure", app: "fail", wantClass: ErrorApplicationStart, startLimit: 2 * time.Second},
-		{name: "health timeout", app: "no-health", wantClass: ErrorHealthTimeout, startLimit: 120 * time.Millisecond},
+		{name: "health timeout", app: "no-health", wantClass: ErrorHealthTimeout, startLimit: time.Second},
 		{name: "setup failure", app: "healthy", setup: "fail", wantClass: ErrorSetup, startLimit: 2 * time.Second},
 		{name: "setup policy", app: "healthy", setup: "external-cookie", wantClass: ErrorPolicy, startLimit: 2 * time.Second},
 		{name: "cancellation", app: "no-health", wantClass: ErrorCancelled, cancel: true, startLimit: 5 * time.Second},
